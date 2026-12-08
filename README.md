@@ -10,7 +10,7 @@
 ![Target SDK](https://img.shields.io/badge/targetSdk-37-blue)
 ![Status](https://img.shields.io/badge/status-in%20development-orange)
 
-[Features](#-features) · [Quick Start](#-quick-start) · [App Flow](#-app-flow) · [Structure](#-project-structure) · [Roadmap](#-roadmap) · [Contributing](#-contributing)
+[Features](#-features) · [Quick Start](#-quick-start) · [App Flow](#-app-flow) · [Structure](#-project-structure) · [Contributing](#-contributing)
 
 </div>
 
