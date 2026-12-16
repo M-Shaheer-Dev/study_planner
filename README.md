@@ -75,7 +75,7 @@ No external backend or cloud database is required.
 
 ```bash
 # 1. Clone the repository
-git clone <your-repository-url>
+git clone https://github.com/M-Shaheer-Dev/study_planner
 
 # 2. Open the project directory
 cd StudyPlanner
@@ -234,10 +234,6 @@ StudyPlanner/
 - Password recovery does not include email or OTP verification.
 - User login sessions are not persisted between application launches.
 - Progress tracking is currently a separate application module and does not provide the same SQLite-backed CRUD functionality as Tasks, Notes and Schedule.
-
-## 📄 License
-
-No license specified yet. Add a license before distributing the project.
 
 ---
 
