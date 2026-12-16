@@ -1,9 +1,147 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Base.Theme.StudyPlanner" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/primary</item>
+        <item name="colorOnPrimaryContainer">@color/white</item>
+        <item name="colorSecondary">@color/primary</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="android:colorBackground">@color/background</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorSurfaceVariant">@color/input_background</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorOutline">@color/border</item>
+
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.StudyPlanner.MaterialAlertDialog</item>
+        <item name="alertDialogTheme">@style/ThemeOverlay.StudyPlanner.MaterialAlertDialog</item>
+        <item name="android:datePickerDialogTheme">@style/ThemeOverlay.StudyPlanner.PickerDialog</item>
+        <item name="android:timePickerDialogTheme">@style/ThemeOverlay.StudyPlanner.PickerDialog</item>
+        <item name="popupMenuStyle">@style/Widget.StudyPlanner.PopupMenu</item>
+        <item name="android:popupMenuStyle">@style/Widget.StudyPlanner.PopupMenu</item>
+        <item name="popupMenuBackground">@drawable/bg_popup_menu</item>
+        <item name="android:popupBackground">@drawable/bg_popup_menu</item>
+        <item name="listPopupWindowStyle">@style/Widget.StudyPlanner.ListPopupWindow</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
     </style>
 
     <style name="Theme.StudyPlanner" parent="Base.Theme.StudyPlanner" />
+
+    <style name="ThemeOverlay.StudyPlanner.MaterialAlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorPrimary">@color/white</item>
+        <item name="colorOnPrimary">@color/primary</item>
+        <item name="colorSecondary">@color/white</item>
+        <item name="colorSurface">@color/primary</item>
+        <item name="colorOnSurface">@color/white</item>
+        <item name="colorOnSurfaceVariant">#DBEAFE</item>
+        <item name="android:textColorPrimary">@color/white</item>
+        <item name="android:textColorSecondary">#DBEAFE</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay.StudyPlanner.Dialog</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.StudyPlanner.Dialog.Button</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.StudyPlanner.Dialog.Button</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Widget.StudyPlanner.Dialog.Button</item>
+    </style>
+    <style name="ThemeOverlay.StudyPlanner.MaterialAlertDialog.DarkMenu" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorPrimary">@color/white</item>
+        <item name="colorOnPrimary">#0B1120</item>
+        <item name="colorSecondary">@color/white</item>
+        <item name="colorSurface">#0B1120</item>
+        <item name="colorOnSurface">@color/white</item>
+        <item name="colorOnSurfaceVariant">#DBEAFE</item>
+        <item name="colorOutline">#1E293B</item>
+        <item name="android:textColorPrimary">@color/white</item>
+        <item name="android:textColorSecondary">#DBEAFE</item>
+        <item name="android:colorBackground">#0B1120</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay.StudyPlanner.Dialog</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.StudyPlanner.Dialog.Button</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.StudyPlanner.Dialog.Button</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Widget.StudyPlanner.Dialog.Button</item>
+    </style>
+
+    <style name="ThemeOverlay.StudyPlanner.PickerDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/primary</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorAccent">@color/primary</item>
+        <item name="colorSurface">@color/background</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorSurfaceVariant">@color/input_background</item>
+        <item name="android:colorBackground">@color/background</item>
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:datePickerStyle">@style/Widget.StudyPlanner.DatePicker</item>
+        <item name="android:timePickerStyle">@style/Widget.StudyPlanner.TimePicker</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.StudyPlanner.Dialog.Button.Picker</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.StudyPlanner.Dialog.Button.Picker</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Widget.StudyPlanner.Dialog.Button.Picker</item>
+    </style>
+
+    <style name="ShapeAppearanceOverlay.StudyPlanner.Dialog" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">20dp</item>
+    </style>
+
+    <style name="Widget.StudyPlanner.Dialog.Button" parent="Widget.Material3.Button.TextButton.Dialog">
+        <item name="android:textColor">@color/white</item>
+        <item name="backgroundTint">@android:color/transparent</item>
+        <item name="rippleColor">#55FFFFFF</item>
+    </style>
+
+    <style name="Widget.StudyPlanner.Dialog.Button.Picker" parent="Widget.Material3.Button.TextButton.Dialog">
+        <item name="android:textColor">@color/primary</item>
+        <item name="backgroundTint">@android:color/transparent</item>
+        <item name="rippleColor">#332563EB</item>
+    </style>
+
+    <style name="Widget.StudyPlanner.DatePicker" parent="@android:style/Widget.Material.DatePicker">
+        <item name="android:headerBackground">@color/primary</item>
+    </style>
+
+    <style name="Widget.StudyPlanner.TimePicker" parent="@android:style/Widget.Material.TimePicker">
+        <item name="android:headerBackground">@color/primary</item>
+    </style>
+
+    <style name="Widget.StudyPlanner.ActionMode" parent="Widget.AppCompat.ActionMode">
+        <item name="background">@color/primary</item>
+        <item name="titleTextStyle">@style/TextAppearance.StudyPlanner.ActionMode.Title</item>
+        <item name="subtitleTextStyle">@style/TextAppearance.StudyPlanner.ActionMode.Subtitle</item>
+    </style>
+
+    <style name="TextAppearance.StudyPlanner.ActionMode.Title" parent="TextAppearance.AppCompat.Widget.ActionMode.Title">
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.StudyPlanner.ActionMode.Subtitle" parent="TextAppearance.AppCompat.Widget.ActionMode.Subtitle">
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <style name="Widget.StudyPlanner.ActionMode.CloseButton" parent="Widget.AppCompat.ActionButton.CloseMode">
+        <item name="android:tint">@color/white</item>
+    </style>
+
+    <style name="Widget.StudyPlanner.PopupMenu" parent="Widget.Material3.PopupMenu">
+        <item name="android:popupBackground">@drawable/bg_popup_menu</item>
+    </style>
+
+    <style name="Widget.StudyPlanner.ListPopupWindow" parent="Widget.Material3.PopupMenu.ListPopupWindow">
+        <item name="android:popupBackground">@drawable/bg_popup_menu</item>
+    </style>
+
+    <style name="ThemeOverlay.StudyPlanner.PopupMenu" parent="ThemeOverlay.Material3.Light">
+        <item name="android:popupBackground">@drawable/bg_popup_menu</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textColorPrimary">@color/white</item>
+        <item name="android:textColorSecondary">@color/white</item>
+        <item name="colorSurface">#0B1120</item>
+        <item name="colorOnSurface">@color/white</item>
+        <item name="colorOutline">#1E293B</item>
+        <item name="android:colorBackground">#0B1120</item>
+    </style>
 </resources>

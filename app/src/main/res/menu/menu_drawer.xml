@@ -1,0 +1,41 @@
+
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <group android:checkableBehavior="single">
+
+        <item
+            android:id="@+id/navHome"
+            android:icon="@android:drawable/ic_menu_view"
+            android:title="Home" />
+
+        <item
+            android:id="@+id/navTasks"
+            android:icon="@android:drawable/ic_menu_agenda"
+            android:title="My Tasks" />
+
+        <item
+            android:id="@+id/navProfile"
+            android:icon="@android:drawable/ic_menu_myplaces"
+            android:title="My Profile" />
+
+    </group>
+
+    <item android:title="Other">
+
+        <menu>
+
+            <item
+                android:id="@+id/navAbout"
+                android:icon="@android:drawable/ic_menu_info_details"
+                android:title="About" />
+
+            <item
+                android:id="@+id/navLogout"
+                android:icon="@android:drawable/ic_lock_power_off"
+                android:title="Logout" />
+
+        </menu>
+
+    </item>
+
+</menu>

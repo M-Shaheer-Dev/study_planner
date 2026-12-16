@@ -45,6 +45,23 @@
             android:name=".ProfileActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ScheduleActivity"
+            android:exported="false" />
+
+
+        <activity
+            android:name=".MyTasksActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".NotesActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ProgressActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
