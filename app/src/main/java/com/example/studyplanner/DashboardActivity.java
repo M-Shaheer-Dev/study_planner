@@ -25,7 +25,6 @@ public class DashboardActivity extends AppCompatActivity {
 
     private DrawerLayout drawerLayout;
     private NavigationView navigationView;
-
     private ScrollView dashboardScroll;
 
     @Override
@@ -34,7 +33,10 @@ public class DashboardActivity extends AppCompatActivity {
         setContentView(R.layout.activity_dashboard);
 
         findViewById(R.id.cardNotes).setOnClickListener(v -> {
-            startActivity(new Intent(DashboardActivity.this, NotesActivity.class));
+            startActivity(new Intent(
+                    DashboardActivity.this,
+                    NotesActivity.class
+            ));
         });
 
         Toolbar toolbar = findViewById(R.id.toolbar);
@@ -56,57 +58,59 @@ public class DashboardActivity extends AppCompatActivity {
         drawerLayout.addDrawerListener(toggle);
         toggle.syncState();
 
-        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
-            @Override
-            public void handleOnBackPressed() {
-                if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
-                    drawerLayout.closeDrawer(GravityCompat.START);
-                    return;
+        getOnBackPressedDispatcher().addCallback(
+                this,
+                new OnBackPressedCallback(true) {
+
+                    @Override
+                    public void handleOnBackPressed() {
+
+                        if (drawerLayout.isDrawerOpen(
+                                GravityCompat.START)) {
+
+                            drawerLayout.closeDrawer(
+                                    GravityCompat.START);
+                            return;
+                        }
+
+                        confirmLogout();
+                    }
                 }
+        );
 
-                confirmLogout();
-            }
-        });
+        // My Tasks
+        findViewById(R.id.cardTasks)
+                .setOnClickListener(v -> openMyTasks());
 
-        // My Tasks Card
-        View cardTasks = findViewById(R.id.cardTasks);
+        // Study Schedule
+        findViewById(R.id.cardSchedule)
+                .setOnClickListener(v -> {
 
-        cardTasks.setOnClickListener(v -> openMyTasks());
+                    startActivity(new Intent(
+                            this,
+                            ScheduleActivity.class
+                    ));
+                });
 
-        // Study Schedule Card
-        View cardSchedule = findViewById(R.id.cardSchedule);
+        // Progress
+        findViewById(R.id.cardProgress)
+                .setOnClickListener(v -> {
 
-        cardSchedule.setOnClickListener(v -> {
+                    startActivity(new Intent(
+                            this,
+                            ProgressActivity.class
+                    ));
+                });
 
-            Intent intent = new Intent(
-                    DashboardActivity.this,
-                    ScheduleActivity.class
-            );
-
-            startActivity(intent);
-        });
-
-        View cardProgress = findViewById(R.id.cardProgress);
-
-        cardProgress.setOnClickListener(v -> {
-            Intent intent = new Intent(
-                    DashboardActivity.this,
-                    ProgressActivity.class
-            );
-            startActivity(intent);
-        });
-
-        // Profile Button
+        // Profile
         Button btnProfile = findViewById(R.id.btnProfile);
 
         btnProfile.setOnClickListener(v -> {
 
-            Intent intent = new Intent(
-                    DashboardActivity.this,
+            startActivity(new Intent(
+                    this,
                     ProfileActivity.class
-            );
-
-            startActivity(intent);
+            ));
         });
 
         // Navigation Drawer
@@ -127,6 +131,20 @@ public class DashboardActivity extends AppCompatActivity {
                 startActivity(new Intent(
                         this,
                         ProfileActivity.class
+                ));
+
+            } else if (id == R.id.navCloudSync) {
+
+                startActivity(new Intent(
+                        this,
+                        CloudSyncActivity.class
+                ));
+
+            } else if (id == R.id.navWebPortal) {
+
+                startActivity(new Intent(
+                        this,
+                        WebViewActivity.class
                 ));
 
             } else if (id == R.id.navAbout) {
@@ -152,11 +170,20 @@ public class DashboardActivity extends AppCompatActivity {
     }
 
     private void confirmLogout() {
-        new MaterialAlertDialogBuilder(this, R.style.ThemeOverlay_StudyPlanner_MaterialAlertDialog_DarkMenu)
+
+        new MaterialAlertDialogBuilder(
+                this,
+                R.style.ThemeOverlay_StudyPlanner_MaterialAlertDialog_DarkMenu
+        )
                 .setTitle("Logout")
                 .setMessage("Are you sure you want to logout?")
                 .setPositiveButton("Yes", (dialog, which) -> {
-                    startActivity(new Intent(DashboardActivity.this, LoginActivity.class));
+
+                    startActivity(new Intent(
+                            DashboardActivity.this,
+                            LoginActivity.class
+                    ));
+
                     finish();
                 })
                 .setNegativeButton("No", null)
@@ -165,12 +192,10 @@ public class DashboardActivity extends AppCompatActivity {
 
     private void openMyTasks() {
 
-        Intent intent = new Intent(
+        startActivity(new Intent(
                 DashboardActivity.this,
                 MyTasksActivity.class
-        );
-
-        startActivity(intent);
+        ));
     }
 
     @Override
@@ -214,4 +239,3 @@ public class DashboardActivity extends AppCompatActivity {
         return super.onOptionsItemSelected(item);
     }
 }
-

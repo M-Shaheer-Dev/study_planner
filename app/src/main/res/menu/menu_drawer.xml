@@ -20,6 +20,24 @@
 
     </group>
 
+    <item android:title="Assignment 4">
+
+        <menu>
+
+            <item
+                android:id="@+id/navCloudSync"
+                android:icon="@android:drawable/stat_notify_sync"
+                android:title="Cloud Synchronization" />
+
+            <item
+                android:id="@+id/navWebPortal"
+                android:icon="@android:drawable/ic_menu_view"
+                android:title="Web Portal" />
+
+        </menu>
+
+    </item>
+
     <item android:title="Other">
 
         <menu>

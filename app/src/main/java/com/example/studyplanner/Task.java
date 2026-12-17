@@ -8,8 +8,8 @@ public class Task {
     private String subject;
     private String dueDate;
     private boolean completed;
+    private String remoteId;
 
-    // Constructor for new tasks
     public Task(String title, String subject,
                 String dueDate, boolean completed) {
 
@@ -17,9 +17,9 @@ public class Task {
         this.subject = subject;
         this.dueDate = dueDate;
         this.completed = completed;
+        this.remoteId = null;
     }
 
-    // Constructor for tasks retrieved from SQLite
     public Task(int id, String title, String subject,
                 String dueDate, boolean completed) {
 
@@ -28,6 +28,19 @@ public class Task {
         this.subject = subject;
         this.dueDate = dueDate;
         this.completed = completed;
+        this.remoteId = null;
+    }
+
+    public Task(int id, String title, String subject,
+                String dueDate, boolean completed,
+                String remoteId) {
+
+        this.id = id;
+        this.title = title;
+        this.subject = subject;
+        this.dueDate = dueDate;
+        this.completed = completed;
+        this.remoteId = remoteId;
     }
 
     public int getId() {
@@ -50,6 +63,10 @@ public class Task {
         return completed;
     }
 
+    public String getRemoteId() {
+        return remoteId;
+    }
+
     public void setId(int id) {
         this.id = id;
     }
@@ -68,5 +85,9 @@ public class Task {
 
     public void setCompleted(boolean completed) {
         this.completed = completed;
+    }
+
+    public void setRemoteId(String remoteId) {
+        this.remoteId = remoteId;
     }
 }
